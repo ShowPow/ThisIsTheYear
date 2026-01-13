@@ -1,0 +1,28 @@
+services:
+  bot-server:
+    image: node:20-alpine
+    working_dir: /app
+    ports:
+      - "7001:7001"
+    volumes:
+      - ./bot-server:/app
+      - wallet-data:/data
+    env_file:
+      - .env
+    command: sh -c "npm install && npm run dev"
+
+  bot-ui:
+    image: node:20-alpine
+    working_dir: /app
+    ports:
+      - "7000:7000"
+    volumes:
+      - ./bot-ui:/app
+    environment:
+      - VITE_SERVER_URL=http://localhost:7001
+    command: sh -c "npm install && npm run dev"
+    depends_on:
+      - bot-server
+
+volumes:
+  wallet-data:

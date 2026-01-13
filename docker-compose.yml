@@ -1,0 +1,27 @@
+version: "3.9"
+
+services:
+  bot-server:
+    build:
+      context: ./bot-server
+    ports:
+      - "7001:7001"
+    volumes:
+      - wallet-data:/data
+    env_file:
+      - .env
+    environment:
+      - PORT=7001
+
+  bot-ui:
+    build:
+      context: ./bot-ui
+    ports:
+      - "7000:7000"
+    environment:
+      - VITE_SERVER_URL=http://bot-server:7001
+    depends_on:
+      - bot-server
+
+volumes:
+  wallet-data:
